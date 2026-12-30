@@ -1,0 +1,15 @@
+.work/
+.tools/
+node_modules/
+__pycache__/
+*.pyc
+*.p12
+*.jks
+*.keystore
+*.pass
+*.idsig
+.env*
+dist/*.png
+dist/*.txt
+Thumbs.db
+.DS_Store

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101112">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PhoneTouch · 触感纹理库</title>
+  <style>/* APP_STYLE */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round">
+        <path d="M3 22v-4m5.6 10V12m5.7 20V7.5M20 36V4m5.7 28V8m5.7 20V12M37 22v-4"/>
+      </g>
+      <path stroke="#101112" stroke-width="3.2" d="M2 26 Q11 28 20 20 T38 14" fill="none"/>
+    </symbol>
+    <symbol id="print" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.35">
+        <path d="M10.3 10.8a19.3 19.3 0 0 1 27.4-.2M4.8 24c0-3.4.8-6.3 2.4-9.1M40.9 14.9c3.5 5.9 1.4 9.6 3 15.3"/>
+        <path d="M6.1 33.5c4-6.1 1.8-10.1 4.2-15.2a15 15 0 0 1 28.5 6.4c0 4.2.6 6.8 2.1 10.2M10 37.6c1.7-2.6 2.7-5.1 3.3-8.5M13.8 24a10.2 10.2 0 1 1 20.4 0c0 6.5 1.3 10.7 3.3 14.7"/>
+        <path d="M14.7 40.5c3.1-5.8 4-10 4-16.6a5.4 5.4 0 0 1 10.8 0c0 2.9.1 4.9.5 7.2m.9 4.9 2.2 5.5M19.7 42.3c3.5-6.7 4.3-12 4.3-18.4m.4 19.5 2.2-6.4 2.1 5.8"/>
+      </g>
+    </symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.1 9.1a2.95 2.95 0 1 1 4.65 2.48c-1.22.81-1.75 1.1-1.75 2.38m0 3.16h.01"/></symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3.4 9V4.6q0-1.2 1.2-1.2H9m6 0h4.4q1.2 0 1.2 1.2V9m0 6v4.4q0 1.2-1.2 1.2H15m-6 0H4.6q-1.2 0-1.2-1.2V15"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="3.2" width="12" height="17.6" rx="2.4"/><path d="M11 17.8h2M2.5 9v6m19-6v6"/></symbol>
+  </defs>
+</svg>
+<div class="page">
+  <header>
+    <h1><svg aria-hidden="true"><use href="#logo"/></svg>PhoneTouch</h1>
+    <div class="actions">
+      <button id="enable" role="switch" aria-checked="true" aria-label="振动反馈">
+        <svg class="icon"><use href="#phone"/></svg><span id="mode">振动反馈</span><i></i>
+      </button>
+      <button id="info" class="round" aria-label="使用说明和振动测试" title="使用说明和振动测试"><svg class="icon"><use href="#help"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="instrument" aria-label="触摸体验">
+      <div class="stage" id="stage">
+        <div id="surface" tabindex="0" role="application" aria-label="用手指在纹理上滑动，或用方向键移动触点">
+          <img id="photo" alt="" draggable="false">
+          <div class="halo" id="halo"></div>
+          <div class="cursor" id="cursor"></div>
+          <div class="hint" id="hint"><div class="touch"><svg><use href="#print"/></svg></div><span id="instruction">滑动感受纹理</span></div>
+          <div class="index"><b id="index">01</b><span>/</span><span id="total">08</span></div>
+          <div class="caption">
+            <div class="identity" aria-live="polite"><h2 id="name"></h2><span id="type"></span></div>
+            <div class="scope"><span id="readout"></span><canvas id="profile" width="360" height="96" aria-label="纹理剖面与滑动时的振幅曲线"></canvas></div>
+          </div>
+        </div>
+        <button class="round" id="focus" aria-label="放大触摸区" aria-expanded="false"><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+      <div class="level">
+        <label for="gain"><svg class="icon"><use href="#signal"/></svg>触感强度</label>
+        <input type="range" id="gain" min="0" max="100" value="75" step="1">
+        <output id="amount" for="gain">75%</output>
+      </div>
+    </section>
+    <section class="library" aria-labelledby="bank">
+      <div class="library-top">
+        <h2 id="bank"><svg class="icon"><use href="#grid"/></svg>纹理库</h2>
+        <button id="import"><svg class="icon"><use href="#plus"/></svg>导入</button>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <div id="tiles"></div>
+    </section>
+  </main>
+</div>
+<div id="shade" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="title">
+    <div class="sheet-top"><h2 id="title">触感体验</h2><button id="dismiss" class="round" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="guide">
+      <div id="qr" hidden><img alt="手机访问二维码"><span>手机与电脑连同一 Wi-Fi，扫码后用 Android Chrome 打开。<small></small></span></div>
+      <p>选择纹理，在大图上滑动。试试顺着灯芯绒滑动，再横穿绒条。横穿得越快，起伏越密。</p>
+      <p>振幅 A = 强度 × 触点高度。滑动时曲线显示最近 1 秒的目标振幅。Hz 表示起伏频率估计值，周期不明显时显示「—」。停手后读数短暂保留。</p>
+      <h3 id="capability"></h3>
+      <p id="notes"></p>
+      <p id="test-result" role="status" hidden></p>
+      <button id="test" class="primary"><svg class="icon"><use href="#phone"/></svg>测试振动</button>
+    </div>
+    <div id="upload" hidden>
+      <p>选择高度图或照片，亮处凸起，暗处凹下。图片仅在本机处理，刷新后清除。</p>
+      <p>支持 12 MB 以内的 PNG、JPEG 和 WebP。一次保留一张自定义纹理。</p>
+      <button id="select" class="primary">选择图片</button>
+      <button id="forget" hidden>移除自定义纹理</button>
+    </div>
+  </section>
+</div>
+<div id="notice" role="status" hidden></div>
+<script>/* ASSETS */</script>
+<script>/* HAPTICS */</script>
+<script>/* APP */</script>
+</body>
+</html>
